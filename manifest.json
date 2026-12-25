@@ -1,25 +1,40 @@
 {
+  "id": "/Itqan-and-Roza-Centers/",
   "name": "مراكز إتقان وروزا للتخسيس والتغذية العلاجية",
   "short_name": "إتقان وروزا",
   "description": "حجز مواعيد الجلسات، استعراض أحدث أجهزة التخسيس ونحت القوام، ومتابعة العروض في 9 فروع لمراكز إتقان وروزا.",
   "lang": "ar",
   "dir": "rtl",
-  "start_url": ".",
+  "start_url": "/Itqan-and-Roza-Centers/",
+  "scope": "/Itqan-and-Roza-Centers/",
   "display": "standalone",
+  "orientation": "portrait-primary",
   "background_color": "#ffffff",
   "theme_color": "#0d9488",
   "icons": [
     {
-      "src": "icon-192.png",
+      "src": "https://abdallah-gad.github.io/Itqan-and-Roza-Centers/icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
     },
     {
-      "src": "icon-512.png",
+      "src": "https://abdallah-gad.github.io/Itqan-and-Roza-Centers/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "https://abdallah-gad.github.io/Itqan-and-Roza-Centers/icon-192-maskable.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "https://abdallah-gad.github.io/Itqan-and-Roza-Centers/icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }
