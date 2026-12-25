@@ -145,14 +145,24 @@
     ::-webkit-scrollbar-track { background: #f1f5f9; }
     ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
     ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    /* Responsive helpers for staff dashboard across all screens */
+    html, body { max-width: 100vw; overflow-x: hidden; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .scroll-touch { -webkit-overflow-scrolling: touch; }
+    html.dark #devicesMobileCards > div { background-color: #111827 !important; border-color: #263244 !important; }
+    html.dark #devicesMobileCards { background-color: transparent !important; }
+    @media (max-width: 480px) {
+      #toastContainer { left: 0.75rem; right: 0.75rem; bottom: 0.75rem; align-items: stretch; }
+    }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col overflow-x-hidden">
 
   <!-- Top Navigation Bar (Full width on large screens, hamburger drawer on small screens) -->
   <header class="sticky top-0 z-40 w-full bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
-    <div class="w-full px-4 sm:px-6 lg:px-10">
-      <div class="flex items-center justify-between h-16 gap-4">
+    <div class="w-full px-3 sm:px-6 lg:px-10">
+      <div class="flex items-center justify-between h-14 sm:h-16 gap-2 sm:gap-4 min-w-0">
         <!-- Brand Logo -->
         <button id="brandHomeBtn" class="flex items-center gap-2.5 text-right shrink-0 focus:outline-none">
           <div class="flex items-center gap-2">
@@ -488,26 +498,26 @@
     </section>
 
     <!-- ===================== VIEW 2: MANAGEMENT DASHBOARD ===================== -->
-    <section id="dashView" class="hidden fade-in max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+    <section id="dashView" class="hidden fade-in w-full min-w-0 max-w-[1600px] mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6 space-y-4 sm:space-y-6">
 
       <!-- Role Switcher Banner -->
-      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-        <div class="flex items-start sm:items-center gap-3">
-          <div id="roleAvatar" class="w-11 h-11 rounded-xl bg-slate-900 text-white flex items-center justify-center shrink-0">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-3.5 sm:p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3 sm:gap-4 min-w-0">
+        <div class="flex items-start sm:items-center gap-3 min-w-0 flex-1">
+          <div id="roleAvatar" class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-slate-900 text-white flex items-center justify-center shrink-0">
             <i data-lucide="shield" class="w-5 h-5"></i>
           </div>
-          <div>
-            <div class="flex flex-wrap items-center gap-2">
+          <div class="min-w-0 flex-1">
+            <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
               <span class="text-sm font-extrabold text-slate-900" id="currentRoleTitle">سوبر أدمن</span>
-              <span id="currentRoleScope" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">صلاحية كاملة على كل الفروع (9)</span>
+              <span id="currentRoleScope" class="text-[10px] sm:text-[11px] font-bold px-2 sm:px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">صلاحية كاملة على كل الفروع (9)</span>
             </div>
-            <p class="text-xs text-slate-500 mt-0.5" id="currentRoleDesc">جرّب تبديل الدور لتشوف كيف تتغير الصلاحيات والأجهزة المعروضة لكل مستخدم في النظام.</p>
+            <p class="text-[11px] sm:text-xs text-slate-500 mt-0.5 leading-relaxed break-words" id="currentRoleDesc">جرّب تبديل الدور لتشوف كيف تتغير الصلاحيات والأجهزة المعروضة لكل مستخدم في النظام.</p>
           </div>
         </div>
 
-        <div id="roleSwitcherWrap" class="flex flex-wrap items-center gap-2">
-          <label class="text-xs font-bold text-slate-600">تبديل الدور (أدمن/سوبر أدمن فقط):</label>
-          <select id="roleSwitcher" class="px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-xs sm:text-sm font-bold text-slate-800 focus:ring-2 focus:ring-itqan-500 focus:outline-none">
+        <div id="roleSwitcherWrap" class="w-full lg:w-auto flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2 min-w-0">
+          <label class="text-xs font-bold text-slate-600 shrink-0">تبديل الدور (أدمن/سوبر أدمن فقط):</label>
+          <select id="roleSwitcher" class="w-full sm:w-auto min-w-0 max-w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-xs sm:text-sm font-bold text-slate-800 focus:ring-2 focus:ring-itqan-500 focus:outline-none">
             <option value="super_admin">سوبر أدمن (صلاحية كاملة)</option>
             <option value="dr_mahmoud">د. محمود (أدمن)</option>
             <option value="dr_mohamed">د. محمد (أدمن)</option>
@@ -519,42 +529,42 @@
             <option value="branch_call_center">كول سنتر فرع (متابعة العملاء)</option>
             <option value="regional_manager">مسؤول عدة فروع (إقليمي)</option>
           </select>
-          <select id="roleBranchPicker" class="hidden px-3 py-2 rounded-xl border border-itqan-500 bg-itqan-50 text-xs sm:text-sm font-bold text-itqan-800 focus:ring-2 focus:ring-itqan-500 focus:outline-none"></select>
+          <select id="roleBranchPicker" class="hidden w-full sm:w-auto min-w-0 max-w-full px-3 py-2 rounded-xl border border-itqan-500 bg-itqan-50 text-xs sm:text-sm font-bold text-itqan-800 focus:ring-2 focus:ring-itqan-500 focus:outline-none"></select>
         </div>
       </div>
 
       <!-- Dashboard Sub-tabs -->
-      <div class="flex flex-wrap items-center justify-between gap-3">
-        <div class="inline-flex bg-white border border-slate-200 rounded-xl p-1 shadow-sm overflow-x-auto max-w-full">
-          <button id="summaryTabBtn" data-dash-tab="summary" class="dash-tab hidden px-4 py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-600 hover:bg-slate-100 transition flex items-center gap-1.5 whitespace-nowrap">
-            <i data-lucide="bar-chart-3" class="w-4 h-4"></i>
+      <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-2.5 sm:gap-3 min-w-0">
+        <div class="flex w-full xl:w-auto xl:inline-flex gap-1 bg-white border border-slate-200 rounded-xl p-1 shadow-sm overflow-x-auto scroll-touch no-scrollbar max-w-full">
+          <button id="summaryTabBtn" data-dash-tab="summary" class="dash-tab hidden shrink-0 px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-600 hover:bg-slate-100 transition flex items-center gap-1.5 whitespace-nowrap">
+            <i data-lucide="bar-chart-3" class="w-4 h-4 shrink-0"></i>
             <span>الملخص التنفيذي</span>
           </button>
-          <button id="devicesTabBtn" data-dash-tab="devices" class="dash-tab px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-slate-900 text-white transition flex items-center gap-1.5 whitespace-nowrap">
-            <i data-lucide="cpu" class="w-4 h-4"></i>
+          <button id="devicesTabBtn" data-dash-tab="devices" class="dash-tab shrink-0 px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-slate-900 text-white transition flex items-center gap-1.5 whitespace-nowrap">
+            <i data-lucide="cpu" class="w-4 h-4 shrink-0"></i>
             <span>الأجهزة والصيانة</span>
           </button>
-          <button id="usersTabBtn" data-dash-tab="users" class="dash-tab px-4 py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-600 hover:bg-slate-100 transition flex items-center gap-1.5 whitespace-nowrap">
-            <i data-lucide="users" class="w-4 h-4"></i>
+          <button id="usersTabBtn" data-dash-tab="users" class="dash-tab shrink-0 px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-600 hover:bg-slate-100 transition flex items-center gap-1.5 whitespace-nowrap">
+            <i data-lucide="users" class="w-4 h-4 shrink-0"></i>
             <span>المستخدمون</span>
           </button>
-          <button id="offersTabBtn" data-dash-tab="offers" class="dash-tab px-4 py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-600 hover:bg-slate-100 transition flex items-center gap-1.5 whitespace-nowrap">
-            <i data-lucide="tag" class="w-4 h-4"></i>
+          <button id="offersTabBtn" data-dash-tab="offers" class="dash-tab shrink-0 px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-600 hover:bg-slate-100 transition flex items-center gap-1.5 whitespace-nowrap">
+            <i data-lucide="tag" class="w-4 h-4 shrink-0"></i>
             <span>إدارة العروض</span>
           </button>
-          <button id="bookingsTabBtn" data-dash-tab="bookings" class="dash-tab px-4 py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-600 hover:bg-slate-100 transition flex items-center gap-1.5 whitespace-nowrap">
-            <i data-lucide="calendar-days" class="w-4 h-4"></i>
+          <button id="bookingsTabBtn" data-dash-tab="bookings" class="dash-tab shrink-0 px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-600 hover:bg-slate-100 transition flex items-center gap-1.5 whitespace-nowrap">
+            <i data-lucide="calendar-days" class="w-4 h-4 shrink-0"></i>
             <span id="bookingsTabLabel">الحجوزات و Sheet</span>
           </button>
         </div>
 
-        <div id="deviceActionsBar" class="flex flex-wrap items-center gap-2">
-          <button id="exportCsvBtn" class="px-3.5 py-2 rounded-xl bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs sm:text-sm font-bold transition flex items-center gap-1.5">
-            <i data-lucide="download" class="w-4 h-4"></i>
+        <div id="deviceActionsBar" class="w-full sm:w-auto grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 shrink-0">
+          <button id="exportCsvBtn" class="justify-center px-3 sm:px-3.5 py-2.5 sm:py-2 rounded-xl bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs sm:text-sm font-bold transition flex items-center gap-1.5 whitespace-nowrap">
+            <i data-lucide="download" class="w-4 h-4 shrink-0"></i>
             <span>تصدير CSV</span>
           </button>
-          <button id="addDeviceBtn" class="px-4 py-2 rounded-xl bg-itqan-600 hover:bg-itqan-700 text-white text-xs sm:text-sm font-bold shadow-sm transition flex items-center gap-1.5">
-            <i data-lucide="plus" class="w-4 h-4"></i>
+          <button id="addDeviceBtn" class="justify-center px-3 sm:px-4 py-2.5 sm:py-2 rounded-xl bg-itqan-600 hover:bg-itqan-700 text-white text-xs sm:text-sm font-bold shadow-sm transition flex items-center gap-1.5 whitespace-nowrap">
+            <i data-lucide="plus" class="w-4 h-4 shrink-0"></i>
             <span>إضافة جهاز جديد</span>
           </button>
         </div>
@@ -562,26 +572,26 @@
 
       <!-- SUB-TAB: EXECUTIVE SUMMARY (SUPER ADMIN & ADMINS ONLY) -->
       <div id="tabSummary" class="hidden space-y-5">
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-          <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
-            <div class="text-xs font-bold text-slate-500">إجمالي الأجهزة (الكل)</div>
-            <div id="sumTotalDevices" class="text-3xl font-extrabold text-slate-900 mt-1.5">0</div>
-            <div id="sumBrandSplit" class="text-[11px] font-bold text-slate-500 mt-1"></div>
+        <div class="grid grid-cols-1 min-[360px]:grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4">
+          <div class="bg-white rounded-2xl border border-slate-200 p-3 sm:p-4 shadow-sm min-w-0">
+            <div class="text-[11px] sm:text-xs font-bold text-slate-500 leading-snug">إجمالي الأجهزة (الكل)</div>
+            <div id="sumTotalDevices" class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1.5">0</div>
+            <div id="sumBrandSplit" class="text-[10px] sm:text-[11px] font-bold text-slate-500 mt-1 break-words"></div>
           </div>
-          <div class="bg-white rounded-2xl border border-emerald-200 p-4 shadow-sm">
-            <div class="text-xs font-bold text-emerald-700">جاهزية التشغيل</div>
-            <div id="sumReadyPct" class="text-3xl font-extrabold text-emerald-600 mt-1.5">0%</div>
-            <div id="sumReadyCounts" class="text-[11px] font-bold text-slate-500 mt-1"></div>
+          <div class="bg-white rounded-2xl border border-emerald-200 p-3 sm:p-4 shadow-sm min-w-0">
+            <div class="text-[11px] sm:text-xs font-bold text-emerald-700 leading-snug">جاهزية التشغيل</div>
+            <div id="sumReadyPct" class="text-2xl sm:text-3xl font-extrabold text-emerald-600 mt-1.5">0%</div>
+            <div id="sumReadyCounts" class="text-[10px] sm:text-[11px] font-bold text-slate-500 mt-1 break-words"></div>
           </div>
-          <div class="bg-white rounded-2xl border border-rosa-200 p-4 shadow-sm">
-            <div class="text-xs font-bold text-rosa-700">أجهزة بها نقص / سحب بوردة</div>
-            <div id="sumBoardIssues" class="text-3xl font-extrabold text-rosa-600 mt-1.5">0</div>
-            <div id="sumBoardBreakdown" class="text-[11px] font-bold text-slate-500 mt-1"></div>
+          <div class="bg-white rounded-2xl border border-rosa-200 p-3 sm:p-4 shadow-sm min-w-0">
+            <div class="text-[11px] sm:text-xs font-bold text-rosa-700 leading-snug">أجهزة بها نقص / سحب بوردة</div>
+            <div id="sumBoardIssues" class="text-2xl sm:text-3xl font-extrabold text-rosa-600 mt-1.5">0</div>
+            <div id="sumBoardBreakdown" class="text-[10px] sm:text-[11px] font-bold text-slate-500 mt-1 break-words"></div>
           </div>
-          <div class="bg-white rounded-2xl border border-sky-200 p-4 shadow-sm">
-            <div class="text-xs font-bold text-sky-700">الحجوزات ومتابعة العملاء</div>
-            <div id="sumTotalBookings" class="text-3xl font-extrabold text-sky-700 mt-1.5">0</div>
-            <div id="sumBookingBreakdown" class="text-[11px] font-bold text-slate-500 mt-1"></div>
+          <div class="bg-white rounded-2xl border border-sky-200 p-3 sm:p-4 shadow-sm min-w-0">
+            <div class="text-[11px] sm:text-xs font-bold text-sky-700 leading-snug">الحجوزات ومتابعة العملاء</div>
+            <div id="sumTotalBookings" class="text-2xl sm:text-3xl font-extrabold text-sky-700 mt-1.5">0</div>
+            <div id="sumBookingBreakdown" class="text-[10px] sm:text-[11px] font-bold text-slate-500 mt-1 break-words"></div>
           </div>
         </div>
 
@@ -624,8 +634,8 @@
               <p class="text-xs text-slate-500 mt-0.5">مقارنة سريعة بين كل فرع في إتقان وروزا لاتخاذ القرار فوراً.</p>
             </div>
           </div>
-          <div class="overflow-x-auto">
-            <table class="w-full text-right text-xs sm:text-sm">
+          <div class="overflow-x-auto scroll-touch">
+            <table class="w-full min-w-[640px] text-right text-xs sm:text-sm">
               <thead class="bg-slate-50 border-b border-slate-200 text-slate-600 font-bold">
                 <tr>
                   <th class="px-4 py-3 whitespace-nowrap">الفرع / المركز</th>
@@ -646,57 +656,57 @@
       <!-- SUB-TAB: DEVICES & MAINTENANCE -->
       <div id="tabDevices" class="space-y-5">
         <!-- KPI Cards -->
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-          <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
-            <div class="flex items-center justify-between text-slate-500 text-xs font-semibold">
-              <span>إجمالي الأجهزة</span>
-              <i data-lucide="layers" class="w-4 h-4 text-slate-400"></i>
+        <div class="grid grid-cols-1 min-[360px]:grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4">
+          <div class="bg-white rounded-2xl border border-slate-200 p-3 sm:p-4 shadow-sm min-w-0">
+            <div class="flex items-center justify-between gap-1 text-slate-500 text-[11px] sm:text-xs font-semibold">
+              <span class="truncate">إجمالي الأجهزة</span>
+              <i data-lucide="layers" class="w-4 h-4 text-slate-400 shrink-0"></i>
             </div>
-            <div id="kpiTotal" class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2">0</div>
+            <div id="kpiTotal" class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1.5 sm:mt-2">0</div>
           </div>
-          <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
-            <div class="flex items-center justify-between text-emerald-700 text-xs font-semibold">
-              <span>يعمل بكفاءة</span>
-              <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-500"></i>
+          <div class="bg-white rounded-2xl border border-slate-200 p-3 sm:p-4 shadow-sm min-w-0">
+            <div class="flex items-center justify-between gap-1 text-emerald-700 text-[11px] sm:text-xs font-semibold">
+              <span class="truncate">يعمل بكفاءة</span>
+              <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-500 shrink-0"></i>
             </div>
-            <div id="kpiActive" class="text-2xl sm:text-3xl font-extrabold text-emerald-600 mt-2">0</div>
+            <div id="kpiActive" class="text-2xl sm:text-3xl font-extrabold text-emerald-600 mt-1.5 sm:mt-2">0</div>
           </div>
-          <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
-            <div class="flex items-center justify-between text-amber-700 text-xs font-semibold">
-              <span>تحت الصيانة / عطل</span>
-              <i data-lucide="wrench" class="w-4 h-4 text-amber-500"></i>
+          <div class="bg-white rounded-2xl border border-slate-200 p-3 sm:p-4 shadow-sm min-w-0">
+            <div class="flex items-center justify-between gap-1 text-amber-700 text-[11px] sm:text-xs font-semibold">
+              <span class="truncate">تحت الصيانة / عطل</span>
+              <i data-lucide="wrench" class="w-4 h-4 text-amber-500 shrink-0"></i>
             </div>
-            <div id="kpiMaint" class="text-2xl sm:text-3xl font-extrabold text-amber-600 mt-2">0</div>
+            <div id="kpiMaint" class="text-2xl sm:text-3xl font-extrabold text-amber-600 mt-1.5 sm:mt-2">0</div>
           </div>
-          <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
-            <div class="flex items-center justify-between text-rosa-700 text-xs font-semibold">
-              <span>نقص / سحب بوردة</span>
-              <i data-lucide="alert-triangle" class="w-4 h-4 text-rosa-500"></i>
+          <div class="bg-white rounded-2xl border border-slate-200 p-3 sm:p-4 shadow-sm min-w-0">
+            <div class="flex items-center justify-between gap-1 text-rosa-700 text-[11px] sm:text-xs font-semibold">
+              <span class="truncate">نقص / سحب بوردة</span>
+              <i data-lucide="alert-triangle" class="w-4 h-4 text-rosa-500 shrink-0"></i>
             </div>
-            <div id="kpiBoardIssues" class="text-2xl sm:text-3xl font-extrabold text-rosa-600 mt-2">0</div>
+            <div id="kpiBoardIssues" class="text-2xl sm:text-3xl font-extrabold text-rosa-600 mt-1.5 sm:mt-2">0</div>
           </div>
         </div>
 
         <!-- Filters Toolbar -->
-        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
-          <div class="relative lg:col-span-1">
-            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2"></i>
-            <input id="searchInput" type="text" placeholder="ابحث بالاسم، الموديل، الكود..." class="w-full pr-9 pl-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs sm:text-sm focus:ring-2 focus:ring-itqan-500 focus:outline-none" />
+        <div class="bg-white rounded-2xl border border-slate-200 p-3 sm:p-4 shadow-sm grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-2.5 sm:gap-3 min-w-0">
+          <div class="relative sm:col-span-2 lg:col-span-1 min-w-0">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <input id="searchInput" type="text" placeholder="ابحث بالاسم، الموديل، الكود..." class="w-full min-w-0 pr-9 pl-3 py-2.5 sm:py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs sm:text-sm focus:ring-2 focus:ring-itqan-500 focus:outline-none" />
           </div>
-          <select id="filterBrand" class="px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs sm:text-sm font-medium focus:ring-2 focus:ring-itqan-500 focus:outline-none">
+          <select id="filterBrand" class="w-full min-w-0 px-3 py-2.5 sm:py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs sm:text-sm font-medium focus:ring-2 focus:ring-itqan-500 focus:outline-none">
             <option value="all">كل المراكز (إتقان وروزا)</option>
             <option value="itqan">إتقان فقط (5 فروع)</option>
             <option value="rosa">روزا فقط (4 فروع)</option>
           </select>
-          <select id="filterBranch" class="px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs sm:text-sm font-medium focus:ring-2 focus:ring-itqan-500 focus:outline-none"></select>
-          <select id="filterStatus" class="px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs sm:text-sm font-medium focus:ring-2 focus:ring-itqan-500 focus:outline-none">
+          <select id="filterBranch" class="w-full min-w-0 px-3 py-2.5 sm:py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs sm:text-sm font-medium focus:ring-2 focus:ring-itqan-500 focus:outline-none"></select>
+          <select id="filterStatus" class="w-full min-w-0 px-3 py-2.5 sm:py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs sm:text-sm font-medium focus:ring-2 focus:ring-itqan-500 focus:outline-none">
             <option value="all">كل حالات الجهاز</option>
             <option value="يعمل بكفاءة">يعمل بكفاءة</option>
             <option value="به عطل بسيط">به عطل بسيط</option>
             <option value="تحت الصيانة">تحت الصيانة</option>
             <option value="متوقف">متوقف</option>
           </select>
-          <select id="filterBoard" class="px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs sm:text-sm font-medium focus:ring-2 focus:ring-itqan-500 focus:outline-none">
+          <select id="filterBoard" class="w-full min-w-0 px-3 py-2.5 sm:py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs sm:text-sm font-medium focus:ring-2 focus:ring-itqan-500 focus:outline-none">
             <option value="all">كل حالات البوردات والمكونات</option>
             <option value="سليمة">بوردات سليمة</option>
             <option value="سحب بوردة Cav">سحب بوردة Cav</option>
@@ -707,7 +717,7 @@
             <option value="سحب مضخة المياه">سحب مضخة المياه</option>
             <option value="محتاج قطعة غيار">محتاج قطعة غيار</option>
           </select>
-          <select id="filterEngType" class="px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs sm:text-sm font-medium focus:ring-2 focus:ring-itqan-500 focus:outline-none sm:col-span-2 lg:col-span-5">
+          <select id="filterEngType" class="w-full min-w-0 px-3 py-2.5 sm:py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs sm:text-sm font-medium focus:ring-2 focus:ring-itqan-500 focus:outline-none sm:col-span-2 lg:col-span-3 xl:col-span-5">
             <option value="all">فلترة حسب جهة الصيانة (الكل: مركزي / ضمان / خارجي)</option>
             <option value="المهندس المركزي">صيانة بواسطة: المهندس المركزي</option>
             <option value="مهندس الضمان">صيانة بواسطة: مهندس الضمان</option>
@@ -716,11 +726,11 @@
           </select>
         </div>
 
-        <!-- Devices List (Responsive Cards on Mobile + Table on Tablet/Desktop) -->
-        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-          <div id="devicesMobileCards" class="md:hidden divide-y divide-slate-100"></div>
-          <div class="hidden md:block overflow-x-auto">
-            <table class="w-full text-right text-xs sm:text-sm">
+        <!-- Devices List (Responsive Cards on Mobile/Tablet + Table on Laptop/Desktop) -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden min-w-0">
+          <div id="devicesMobileCards" class="lg:hidden grid grid-cols-1 md:grid-cols-2 gap-3 p-3 bg-slate-50/50"></div>
+          <div class="hidden lg:block overflow-x-auto scroll-touch">
+            <table class="w-full min-w-[980px] text-right text-xs xl:text-sm">
               <thead class="bg-slate-50 border-b border-slate-200 text-slate-600 font-bold">
                 <tr>
                   <th class="px-4 py-3 whitespace-nowrap">الجهاز / الكود</th>
@@ -743,41 +753,41 @@
       </div>
 
       <!-- SUB-TAB: USERS DIRECTORY & MANAGEMENT -->
-      <div id="tabUsers" class="hidden space-y-4">
-        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <h3 class="font-extrabold text-slate-900">إدارة المستخدمين والصلاحيات</h3>
-            <p class="text-xs text-slate-500 mt-0.5">يستطيع السوبر أدمن والأدمن (د. محمود ود. محمد) إضافة، تعديل، تعطيل، أو حذف أي مستخدم وتحديد دوره وفرعه.</p>
+      <div id="tabUsers" class="hidden space-y-4 min-w-0">
+        <div class="bg-white rounded-2xl border border-slate-200 p-3.5 sm:p-4 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="min-w-0">
+            <h3 class="font-extrabold text-slate-900 text-sm sm:text-base">إدارة المستخدمين والصلاحيات</h3>
+            <p class="text-[11px] sm:text-xs text-slate-500 mt-0.5 leading-relaxed">يستطيع السوبر أدمن والأدمن (د. محمود ود. محمد) إضافة، تعديل، تعطيل، أو حذف أي مستخدم وتحديد دوره وفرعه.</p>
           </div>
-          <div class="flex items-center gap-2">
-            <span id="usersCountBadge" class="px-3 py-1.5 rounded-full bg-itqan-50 text-itqan-700 border border-itqan-200 text-xs font-bold">إجمالي الحسابات: 23</span>
-            <button id="addUserBtn" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-bold transition flex items-center gap-1.5">
-              <i data-lucide="user-plus" class="w-4 h-4"></i>
+          <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto shrink-0">
+            <span id="usersCountBadge" class="px-3 py-1.5 rounded-full bg-itqan-50 text-itqan-700 border border-itqan-200 text-xs font-bold whitespace-nowrap">إجمالي الحسابات: 23</span>
+            <button id="addUserBtn" class="flex-1 sm:flex-initial justify-center px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-bold transition flex items-center gap-1.5 whitespace-nowrap">
+              <i data-lucide="user-plus" class="w-4 h-4 shrink-0"></i>
               <span>إضافة مستخدم</span>
             </button>
           </div>
         </div>
-        <div id="usersGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"></div>
+        <div id="usersGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-4"></div>
       </div>
 
       <!-- SUB-TAB: OFFERS MANAGER -->
-      <div id="tabOffers" class="hidden space-y-4">
-        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <h3 class="font-extrabold text-slate-900">إدارة عروض الصفحة الرئيسية</h3>
-            <p class="text-xs text-slate-500 mt-0.5">أي عرض تضيفه أو تحذفه هنا يتحدث فوراً في واجهة العملاء الرئيسية.</p>
+      <div id="tabOffers" class="hidden space-y-4 min-w-0">
+        <div class="bg-white rounded-2xl border border-slate-200 p-3.5 sm:p-4 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="min-w-0">
+            <h3 class="font-extrabold text-slate-900 text-sm sm:text-base">إدارة عروض الصفحة الرئيسية</h3>
+            <p class="text-[11px] sm:text-xs text-slate-500 mt-0.5 leading-relaxed">أي عرض تضيفه أو تحذفه هنا يتحدث فوراً في واجهة العملاء الرئيسية.</p>
           </div>
-          <button id="addOfferBtn" class="px-4 py-2 rounded-xl bg-rosa-600 hover:bg-rosa-700 text-white text-xs sm:text-sm font-bold transition flex items-center gap-1.5">
-            <i data-lucide="plus" class="w-4 h-4"></i>
+          <button id="addOfferBtn" class="w-full sm:w-auto justify-center px-4 py-2.5 sm:py-2 rounded-xl bg-rosa-600 hover:bg-rosa-700 text-white text-xs sm:text-sm font-bold transition flex items-center gap-1.5 whitespace-nowrap shrink-0">
+            <i data-lucide="plus" class="w-4 h-4 shrink-0"></i>
             <span>إضافة عرض جديد</span>
           </button>
         </div>
-        <div id="manageOffersGrid" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+        <div id="manageOffersGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4"></div>
       </div>
       <!-- SUB-TAB: BOOKINGS & GOOGLE SHEET INTEGRATION -->
       <div id="tabBookings" class="hidden space-y-5">
         <!-- Super Admin ONLY Google Sheet Control Card -->
-        <div id="sheetConfigCard" class="hidden bg-white rounded-2xl border border-emerald-200 shadow-sm p-5 space-y-4">
+        <div id="sheetConfigCard" class="hidden bg-white rounded-2xl border border-emerald-200 shadow-sm p-3.5 sm:p-5 space-y-4 min-w-0">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div class="flex items-center gap-2.5">
               <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
@@ -792,9 +802,9 @@
           </div>
 
           <div class="grid grid-cols-1 lg:grid-cols-3 gap-3 items-end">
-            <div class="lg:col-span-2">
+            <div class="lg:col-span-2 min-w-0">
               <label class="block text-xs font-bold text-slate-700 mb-1">رابط Google Apps Script Web App URL</label>
-              <input id="sheetWebhookInput" type="url" dir="ltr" placeholder="https://script.google.com/macros/s/....../exec" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-xs sm:text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none" />
+              <input id="sheetWebhookInput" type="url" dir="ltr" placeholder="https://script.google.com/macros/s/....../exec" class="w-full min-w-0 px-3 py-2.5 sm:py-2 rounded-xl border border-slate-300 bg-slate-50 text-xs sm:text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none" />
             </div>
             <div class="flex items-center gap-2">
               <button id="saveSheetUrlBtn" type="button" class="flex-1 py-2 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold transition">حفظ الرابط وتفعيل الربط</button>
@@ -817,27 +827,27 @@
         <!-- Bookings List Card -->
         <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
           <div class="p-4 border-b border-slate-100 space-y-3">
-            <div class="flex flex-wrap items-center justify-between gap-3">
-              <div>
-                <h3 class="font-extrabold text-slate-900">سجل الحجوزات ومتابعة العملاء (كول سنتر الفروع)</h3>
-                <p id="bookingsScopeNote" class="text-xs text-slate-500 mt-0.5">متابعة الطلبات، التواصل عبر واتساب، وتحديث حالة وملاحظات كل عميل.</p>
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="min-w-0">
+                <h3 class="font-extrabold text-slate-900 text-sm sm:text-base">سجل الحجوزات ومتابعة العملاء (كول سنتر الفروع)</h3>
+                <p id="bookingsScopeNote" class="text-[11px] sm:text-xs text-slate-500 mt-0.5 leading-relaxed">متابعة الطلبات، التواصل عبر واتساب، وتحديث حالة وملاحظات كل عميل.</p>
               </div>
-              <div class="flex flex-wrap items-center gap-2">
-                <button id="pullFromSheetBtn" type="button" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition flex items-center gap-1.5">
-                  <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+              <div class="grid grid-cols-1 min-[380px]:grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 w-full sm:w-auto shrink-0">
+                <button id="pullFromSheetBtn" type="button" class="justify-center px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition flex items-center gap-1.5 whitespace-nowrap">
+                  <i data-lucide="refresh-cw" class="w-3.5 h-3.5 shrink-0"></i>
                   <span>تحديث وجلب من الشيت</span>
                 </button>
-                <button id="exportBookingsCsvBtn" type="button" class="px-3.5 py-2 rounded-xl bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs font-bold transition flex items-center gap-1.5">
-                  <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                <button id="exportBookingsCsvBtn" type="button" class="justify-center px-3.5 py-2 rounded-xl bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs font-bold transition flex items-center gap-1.5 whitespace-nowrap">
+                  <i data-lucide="download" class="w-3.5 h-3.5 shrink-0"></i>
                   <span>تصدير CSV</span>
                 </button>
               </div>
             </div>
-            <div class="flex flex-wrap items-center gap-2">
-              <select id="bkFilterBranch" class="px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-bold focus:outline-none">
+            <div class="grid grid-cols-1 min-[400px]:grid-cols-2 sm:flex sm:flex-wrap items-stretch sm:items-center gap-2">
+              <select id="bkFilterBranch" class="w-full sm:w-auto min-w-0 px-3 py-2 sm:py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-bold focus:outline-none">
                 <option value="all">كل الفروع (9)</option>
               </select>
-              <select id="bkFilterStatus" class="px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-bold focus:outline-none">
+              <select id="bkFilterStatus" class="w-full sm:w-auto min-w-0 px-3 py-2 sm:py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-bold focus:outline-none">
                 <option value="all">كل الحالات</option>
                 <option value="جديد">جديد</option>
                 <option value="تم التواصل">تم التواصل</option>
@@ -1044,8 +1054,8 @@
   </div>
 
   <!-- ===================== MODAL: ADD OFFER ===================== -->
-  <div id="addOfferModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl shadow-xl w-full max-w-md fade-in">
+  <div id="addOfferModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+    <div class="bg-white rounded-2xl shadow-xl w-full max-w-md max-h-[92vh] overflow-y-auto my-auto fade-in">
       <div class="flex items-center justify-between p-4 border-b border-slate-200">
         <h3 class="font-extrabold text-slate-900 text-base">إضافة عرض جديد للصفحة الرئيسية</h3>
         <button data-close-modal="addOfferModal" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500">
@@ -1087,8 +1097,8 @@
   </div>
 
   <!-- ===================== MODAL: HIDDEN STAFF LOGIN ===================== -->
-  <div id="staffLoginModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md overflow-hidden fade-in">
+  <div id="staffLoginModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md max-h-[92vh] overflow-y-auto my-auto fade-in">
       <div class="bg-slate-900 text-white p-5 flex items-center justify-between">
         <div class="flex items-center gap-3">
           <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center">
@@ -1257,8 +1267,8 @@
   </div>
 
   <!-- ===================== MODAL: ADD / EDIT USER ===================== -->
-  <div id="userModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl shadow-xl w-full max-w-md fade-in">
+  <div id="userModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+    <div class="bg-white rounded-2xl shadow-xl w-full max-w-md max-h-[92vh] overflow-y-auto my-auto fade-in">
       <div class="flex items-center justify-between p-4 border-b border-slate-200">
         <h3 id="userModalTitle" class="font-extrabold text-slate-900 text-base">إضافة مستخدم جديد</h3>
         <button data-close-modal="userModal" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500">
@@ -1291,9 +1301,9 @@
         </div>
         <div id="userMultiBranchWrap" class="hidden space-y-1.5">
           <label class="block text-xs font-bold text-slate-700">حدد الفروع المسؤول عنها (أكثر من فرع)</label>
-          <div id="userMultiBranchGrid" class="grid grid-cols-2 gap-1.5 p-2.5 rounded-xl border border-indigo-200 bg-indigo-50/40 max-h-44 overflow-y-auto"></div>
+          <div id="userMultiBranchGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 p-2.5 rounded-xl border border-indigo-200 bg-indigo-50/40 max-h-44 overflow-y-auto"></div>
         </div>
-        <div class="grid grid-cols-2 gap-3">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">رمز الدخول (PIN)</label>
             <input id="userPinInput" type="text" placeholder="2026" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-mono focus:ring-2 focus:ring-itqan-500 focus:outline-none" />
@@ -1315,8 +1325,8 @@
   </div>
 
   <!-- ===================== MODAL: INSTALL APP GUIDE (PWA) ===================== -->
-  <div id="installGuideModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-sm fade-in overflow-hidden">
+  <div id="installGuideModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-sm max-h-[92vh] overflow-y-auto my-auto fade-in">
       <div class="flex items-center justify-between p-4 border-b border-slate-200">
         <h3 class="font-extrabold text-slate-900 text-base flex items-center gap-2">
           <i data-lucide="smartphone" class="w-5 h-5 text-itqan-700"></i>
@@ -6391,36 +6401,38 @@
           const b = getBranch(d.branchId);
           const isItqan = b.brand === 'itqan';
           return `
-            <div class="p-4 space-y-3">
-              <div class="flex items-start justify-between gap-2">
-                <div class="min-w-0">
-                  <div class="font-extrabold text-slate-900 text-sm truncate" dir="ltr" style="text-align:right">${d.name}</div>
-                  <div class="text-[11px] font-mono text-slate-400">${d.id} • ${d.model}</div>
+            <div class="bg-white rounded-2xl border border-slate-200 p-3.5 sm:p-4 shadow-sm flex flex-col justify-between gap-3 min-w-0">
+              <div class="space-y-2.5">
+                <div class="flex items-start justify-between gap-2">
+                  <div class="min-w-0 flex-1">
+                    <div class="font-extrabold text-slate-900 text-sm leading-snug break-words" dir="ltr" style="text-align:right">${d.name}</div>
+                    <div class="text-[11px] font-mono text-slate-400 mt-0.5 break-words">${d.id} • ${d.model}</div>
+                  </div>
+                  <span class="shrink-0 inline-flex px-2.5 py-0.5 rounded-full border text-[10px] font-bold ${getStatusBadge(d.status)}">${d.status}</span>
                 </div>
-                <span class="shrink-0 inline-flex px-2.5 py-0.5 rounded-full border text-[10px] font-bold ${getStatusBadge(d.status)}">${d.status}</span>
+                <div class="flex flex-wrap items-center gap-1.5 text-[11px] text-slate-600">
+                  <span class="inline-flex items-center px-2 py-0.5 rounded-full font-bold ${isItqan ? 'bg-itqan-50 text-itqan-700 border border-itqan-200' : 'bg-rosa-50 text-rosa-600 border border-rosa-200'}">${b.brandAr} • ${b.name}</span>
+                  <span class="bg-slate-100 px-2 py-0.5 rounded-md font-semibold">بارتشن: ${d.partition || '—'}</span>
+                  <span class="bg-slate-100 px-2 py-0.5 rounded-md font-semibold">${d.color}</span>
+                  ${d.type && d.type !== '-' ? `<span class="bg-slate-100 px-2 py-0.5 rounded-md font-semibold">${d.type}</span>` : ''}
+                  ${(d.morning_tech || d.evening_tech) ? `<span class="bg-indigo-50 text-indigo-700 px-2 py-0.5 rounded-md font-semibold break-words">ص: ${d.morning_tech || '—'} | م: ${d.evening_tech || '—'}</span>` : ''}
+                </div>
+                <div class="flex flex-wrap gap-1">
+                  ${d.boards.map(flag => `<span class="inline-flex px-2 py-0.5 rounded-md border text-[10px] font-bold ${getBoardBadge(flag)}">${flag}</span>`).join('')}
+                </div>
+                ${(d.lastMaintBy || d.notes) ? `<div class="text-xs text-slate-600 bg-slate-50 rounded-xl px-3 py-2 border border-slate-100 space-y-1 break-words">${d.lastMaintBy ? `<div><span class="inline-flex px-2 py-0.5 rounded-full border text-[10px] font-bold ${getEngTypeBadge(d.lastMaintBy)}">${d.lastMaintBy}${d.lastMaintEngName ? ' • ' + d.lastMaintEngName : ''}</span></div>` : ''}${d.notes ? `<p>${d.notes}</p>` : ''}</div>` : ''}
               </div>
-              <div class="flex flex-wrap items-center gap-2 text-[11px] text-slate-600">
-                <span class="inline-flex items-center px-2 py-0.5 rounded-full font-bold ${isItqan ? 'bg-itqan-50 text-itqan-700 border border-itqan-200' : 'bg-rosa-50 text-rosa-600 border border-rosa-200'}">${b.brandAr} • ${b.name}</span>
-                <span class="bg-slate-100 px-2 py-0.5 rounded-md font-semibold">بارتشن: ${d.partition || '—'}</span>
-                <span class="bg-slate-100 px-2 py-0.5 rounded-md font-semibold">${d.color}</span>
-                ${d.type && d.type !== '-' ? `<span class="bg-slate-100 px-2 py-0.5 rounded-md font-semibold">${d.type}</span>` : ''}
-                ${(d.morning_tech || d.evening_tech) ? `<span class="bg-indigo-50 text-indigo-700 px-2 py-0.5 rounded-md font-semibold">ص: ${d.morning_tech || '—'} | م: ${d.evening_tech || '—'}</span>` : ''}
-              </div>
-              <div class="flex flex-wrap gap-1">
-                ${d.boards.map(flag => `<span class="inline-flex px-2 py-0.5 rounded-md border text-[10px] font-bold ${getBoardBadge(flag)}">${flag}</span>`).join('')}
-              </div>
-              ${(d.lastMaintBy || d.notes) ? `<div class="text-xs text-slate-600 bg-slate-50 rounded-xl px-3 py-2 border border-slate-100 space-y-1">${d.lastMaintBy ? `<div><span class="inline-flex px-2 py-0.5 rounded-full border text-[10px] font-bold ${getEngTypeBadge(d.lastMaintBy)}">${d.lastMaintBy}${d.lastMaintEngName ? ' • ' + d.lastMaintEngName : ''}</span></div>` : ''}${d.notes ? `<p>${d.notes}</p>` : ''}</div>` : ''}
-              <div class="flex items-center gap-2 pt-1">
-                <button data-open-card="${d.id}" class="px-3 py-2 rounded-xl bg-rosa-50 hover:bg-rosa-100 text-rosa-700 text-xs font-bold transition flex items-center gap-1">
-                  <i data-lucide="id-card" class="w-3.5 h-3.5"></i>
+              <div class="flex flex-wrap sm:flex-nowrap items-center gap-1.5 sm:gap-2 pt-2 border-t border-slate-100">
+                <button data-open-card="${d.id}" class="px-2.5 sm:px-3 py-2 rounded-xl bg-rosa-50 hover:bg-rosa-100 text-rosa-700 text-xs font-bold transition flex items-center justify-center gap-1">
+                  <i data-lucide="id-card" class="w-3.5 h-3.5 shrink-0"></i>
                   <span>بطاقة</span>
                 </button>
-                <button data-edit-maint="${d.id}" class="flex-1 py-2 rounded-xl bg-itqan-600 hover:bg-itqan-700 text-white text-xs font-bold transition flex items-center justify-center gap-1.5">
-                  <i data-lucide="wrench" class="w-3.5 h-3.5"></i>
+                <button data-edit-maint="${d.id}" class="flex-1 min-w-[84px] py-2 rounded-xl bg-itqan-600 hover:bg-itqan-700 text-white text-xs font-bold transition flex items-center justify-center gap-1.5">
+                  <i data-lucide="wrench" class="w-3.5 h-3.5 shrink-0"></i>
                   <span>صيانة</span>
                 </button>
-                <button data-view-log="${d.id}" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition flex items-center gap-1">
-                  <i data-lucide="history" class="w-3.5 h-3.5"></i>
+                <button data-view-log="${d.id}" class="px-2.5 sm:px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition flex items-center justify-center gap-1">
+                  <i data-lucide="history" class="w-3.5 h-3.5 shrink-0"></i>
                   <span>السجل</span>
                 </button>
               </div>
@@ -6542,12 +6554,12 @@
                   <span class="inline-block px-2 py-0.5 rounded-md text-[10px] font-bold ${getRoleBadgeStyle(u.role)}">${u.roleLabel}</span>
                   <span class="inline-block px-2 py-0.5 rounded-md text-[10px] font-bold ${u.active ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-rose-50 text-rose-700 border border-rose-200'}">${u.active ? 'نشط' : 'موقوف'}</span>
                 </div>
-                <div class="font-bold text-slate-900 text-sm truncate">${u.name}</div>
-                <div class="text-xs text-slate-500 mt-0.5">${scopeTxt}</div>
+                <div class="font-bold text-slate-900 text-sm break-words leading-snug">${u.name}</div>
+                <div class="text-xs text-slate-500 mt-0.5 break-words leading-relaxed">${scopeTxt}</div>
               </div>
             </div>
             ${canManage ? `
-              <div class="flex items-center gap-1.5 pt-2 border-t border-slate-100">
+              <div class="flex flex-wrap items-center gap-1.5 pt-2 border-t border-slate-100">
                 <button data-edit-user="${u.id}" class="flex-1 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition flex items-center justify-center gap-1">
                   <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
                   <span>تعديل</span>
@@ -7483,14 +7495,14 @@
                 <strong>${bk.type}</strong> • فرع ${b.name} (${b.brandAr})${bk.service ? ' • ' + bk.service : ''}${bk.date ? ' • يوم ' + bk.date : ''}
               </div>
               ${bk.notes ? `<div class="text-[11px] text-slate-500">ملاحظة العميل: ${bk.notes}</div>` : ''}
-              <div class="flex items-center gap-1.5 pt-1 max-w-md">
-                <input data-bk-note-input="${bk.id}" type="text" value="${(bk.followUpNote || '').replace(/"/g, '&quot;')}" placeholder="سجل نتيجة المتابعة (مثال: تم الاتفاق على الثلاثاء 4م)..." class="flex-1 px-2.5 py-1 rounded-lg border border-slate-200 bg-white text-[11px] focus:ring-1 focus:ring-itqan-500 focus:outline-none" />
-                <button data-bk-note-save="${bk.id}" type="button" class="px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-[11px] font-bold transition shrink-0">حفظ</button>
+              <div class="flex flex-col min-[420px]:flex-row items-stretch min-[420px]:items-center gap-1.5 pt-1 w-full max-w-md">
+                <input data-bk-note-input="${bk.id}" type="text" value="${(bk.followUpNote || '').replace(/"/g, '&quot;')}" placeholder="سجل نتيجة المتابعة (مثال: تم الاتفاق على الثلاثاء 4م)..." class="flex-1 min-w-0 px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-[11px] focus:ring-1 focus:ring-itqan-500 focus:outline-none" />
+                <button data-bk-note-save="${bk.id}" type="button" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-[11px] font-bold transition shrink-0">حفظ</button>
               </div>
             </div>
-            <div class="flex flex-wrap items-center gap-2 shrink-0">
-              ${waPhone ? `<a href="https://wa.me/${waPhone}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition flex items-center gap-1"><i data-lucide="message-circle" class="w-3.5 h-3.5"></i><span>واتساب</span></a>` : ''}
-              <select data-bk-status="${bk.id}" class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-bold focus:outline-none">
+            <div class="flex flex-wrap items-center gap-2 w-full lg:w-auto shrink-0">
+              ${waPhone ? `<a href="https://wa.me/${waPhone}" target="_blank" rel="noopener noreferrer" class="flex-1 sm:flex-initial justify-center px-3 py-2 sm:py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition flex items-center gap-1"><i data-lucide="message-circle" class="w-3.5 h-3.5 shrink-0"></i><span>واتساب</span></a>` : ''}
+              <select data-bk-status="${bk.id}" class="flex-1 sm:flex-initial min-w-0 px-2.5 py-2 sm:py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-bold focus:outline-none">
                 <option value="جديد" ${bk.status === 'جديد' ? 'selected' : ''}>جديد</option>
                 <option value="تم التواصل" ${bk.status === 'تم التواصل' ? 'selected' : ''}>تم التواصل</option>
                 <option value="مؤكد" ${bk.status === 'مؤكد' ? 'selected' : ''}>مؤكد</option>
